@@ -21,7 +21,7 @@ typedef NS_ENUM(NSUInteger, TYAlertActionStyle) {
 @property (nonatomic, readonly) NSString *title;
 @property (nonatomic, readonly) TYAlertActionStyle style;
 @property (nonatomic, getter=isEnabled) BOOL enabled;
-
+- (void)updateActionTitle: (NSString *)title;
 @end
 
 
@@ -53,6 +53,9 @@ typedef NS_ENUM(NSUInteger, TYAlertActionStyle) {
 @property (nonatomic, strong) UIColor *buttonDefaultBgColor;
 @property (nonatomic, strong) UIColor *buttonCancelBgColor;
 @property (nonatomic, strong) UIColor *buttonDestructiveBgColor;
+// 按钮文字颜色（默认白色）
+@property (nonatomic, strong) UIColor *buttonTitleColor;
+@property (nonatomic, strong) UIColor *buttonCancelTitleColor;
 
 // textField custom
 @property (nonatomic, strong) UIColor *textFieldBorderColor;

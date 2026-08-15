@@ -42,7 +42,9 @@
     action.style = self.style;
     return action;
 }
-
+- (void)updateActionTitle: (NSString *)title {
+    _title = title;
+}
 @end
 
 
@@ -137,6 +139,8 @@
     _buttonDefaultBgColor = [UIColor colorWithRed:52/255.0 green:152/255.0 blue:219/255.0 alpha:1];
     _buttonCancelBgColor = [UIColor colorWithRed:127/255.0 green:140/255.0 blue:141/255.0 alpha:1];
     _buttonDestructiveBgColor = [UIColor colorWithRed:231/255.0 green:76/255.0 blue:60/255.0 alpha:1];
+    _buttonTitleColor = [UIColor whiteColor];
+    _buttonCancelTitleColor = [UIColor whiteColor];
     
     _textFieldHeight = kTextFieldHeight;
     _textFieldEdge = kTextFieldEdge;
@@ -160,9 +164,22 @@
             return _buttonCancelBgColor;
         case TYAlertActionStyleDestructive:
             return _buttonDestructiveBgColor;
-            
+
         default:
             return nil;
+    }
+}
+
+- (UIColor *)buttonTitleColorWithStyle:(TYAlertActionStyle)style
+{
+    switch (style) {
+        case TYAlertActionStyleDefault:
+        case TYAlertActionStyleDestructive:
+            return _buttonTitleColor;
+        case TYAlertActionStyleCancel:
+            return _buttonCancelTitleColor;
+        default:
+            return [UIColor whiteColor];
     }
 }
 
@@ -216,6 +233,7 @@
     button.clipsToBounds = YES;
     button.layer.cornerRadius = _buttonCornerRadius;
     [button setTitle:action.title forState:UIControlStateNormal];
+    [button setTitleColor:[self buttonTitleColorWithStyle:action.style] forState:UIControlStateNormal];
     button.titleLabel.font = _buttonFont;
     button.backgroundColor = [self buttonBgColorWithStyle:action.style];
     button.enabled = action.enabled;
